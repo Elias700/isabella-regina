@@ -1,0 +1,41 @@
+<dialog
+  #dialog
+  class="lightbox"
+  aria-labelledby="lightbox-caption"
+  (close)="onClose()"
+  (keydown)="onKey($event)"
+  (click)="onBackdrop($event)"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
+  <div class="frame">
+    @if (isOpen() && current(); as item) {
+      @for (it of [item]; track it.id) {
+        <figure class="figure" [class.from-left]="direction() === -1">
+          <img
+            [src]="it.large"
+            [attr.srcset]="it.srcset"
+            sizes="(min-width: 992px) 70vw, 100vw"
+            [width]="it.width"
+            [height]="it.height"
+            [alt]="it.alt"
+          />
+          <figcaption id="lightbox-caption">
+            <span class="cap">{{ it.caption }}</span>
+            <span class="count">{{ index() + 1 }} / {{ items().length }}</span>
+          </figcaption>
+        </figure>
+      }
+    }
+
+    <button type="button" class="ctrl prev" (click)="prev()" aria-label="Foto anterior">
+      <app-icon name="arrow-left" [size]="24" />
+    </button>
+    <button type="button" class="ctrl next" (click)="next()" aria-label="Próxima foto">
+      <app-icon name="arrow-right" [size]="24" />
+    </button>
+    <button type="button" class="ctrl close" (click)="close()" aria-label="Fechar">
+      <app-icon name="close" [size]="24" />
+    </button>
+  </div>
+</dialog>

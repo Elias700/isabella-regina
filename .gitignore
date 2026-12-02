@@ -42,3 +42,16 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Referência pesada (clone)
+src/clone/*.zip
+
+# Playwright
+/test-results
+/playwright-report
+
+# Referência local (cópia de site de terceiros, ~260 MB): não versionar
+/src/clone/
+
+# Arquivo de outra marca (não usar)
+/public/Retrato profissional de Dra. Leticia Oliveira.png

@@ -1,0 +1,54 @@
+<section id="trabalhos" class="section portfolio" aria-labelledby="trabalhos-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="trabalhos-title" class="section-title" appSplitText="chars">Feitas com carinho, <em>uma a uma</em></h2>
+      <p class="lead" appSplitText="lines">Toque numa foto para ver de pertinho.</p>
+    </div>
+
+    <ul class="grid" role="list">
+      @for (p of items; track p.id; let i = $index) {
+        <li class="cell" [class]="'cell cell--' + i">
+          <button
+            type="button"
+            class="tile"
+            data-cursor="Ver"
+            (click)="open(p.id)"
+            [attr.aria-label]="'Ampliar foto: ' + p.caption"
+            appTilt="5"
+          >
+            <span class="frame" appPolishStroke="3" [polishDelay]="i * 0.12" appGelShine="none" [style.aspect-ratio]="p.width + ' / ' + p.height">
+              <img
+                [src]="p.src"
+                [attr.srcset]="p.srcset"
+                sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 50vw"
+                [width]="p.width"
+                [height]="p.height"
+                [alt]="p.alt"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          </button>
+          <p class="cap"><span class="swatch"></span>{{ p.caption }}</p>
+        </li>
+      }
+    </ul>
+
+    <div class="ctas" appReveal="up">
+      <app-whatsapp-button label="Quero unhas assim" cta="galeria" [context]="{ kind: 'portfolio' }" size="lg" [magnetic]="true" />
+      <a
+        class="link-u"
+        [href]="contact.instagram"
+        target="_blank"
+        rel="noopener"
+        data-cta="instagram-galeria"
+        aria-label="Veja mais trabalhos no Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+      >
+        <app-icon name="instagram" [size]="20" />
+        Veja mais no Instagram
+      </a>
+    </div>
+  </div>
+
+  <app-lightbox [items]="items" />
+</section>

@@ -1,59 +1,37 @@
-# IsabellaRegina
+# Isabella Regina Nails — landing page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.16.
+Angular 21 (standalone, signals, zoneless) com prerender estático, GSAP + ScrollTrigger + SplitText e Lenis
+(carregados sob demanda). Regras do projeto: [AGENTS.md](AGENTS.md).
 
-## Development server
+## Comandos
 
-To start a local development server, run:
+| Comando | O que faz |
+| --- | --- |
+| `npm start` | Servidor de desenvolvimento (http://localhost:4200) |
+| `npm run build` | Build de produção + prerender → `dist/isabella-regina/browser` (site estático) |
+| `npm run serve:dist` | Serve o build com gzip em http://localhost:4321 |
+| `npm run e2e` | Testes Playwright (menu mobile e links de WhatsApp) em Chromium e WebKit. Rode o build antes |
+| `npm run media` | Regenera as imagens otimizadas, favicons, og-image e pôster (precisa de `npm i --no-save sharp ffmpeg-static`) |
 
-```bash
-ng serve
-```
+## Onde trocar cada coisa
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| O quê | Arquivo |
+| --- | --- |
+| Endereço, CEP, contatos, horário, mensagens do WhatsApp, domínio | `src/app/core/data/site-content.ts` |
+| Serviços (mãos e pés) | `src/app/core/data/services.ts` |
+| Pacotes (e preços, se um dia houver) | `src/app/core/data/packages.ts` |
+| Fotos dos trabalhos (alt e legenda) | `src/app/core/data/portfolio.ts` |
+| Perguntas frequentes | `src/app/core/data/faq.ts` |
+| Cores, fontes, espaçamentos | `src/styles/_tokens.scss` |
+| Política de privacidade (texto-base) | `src/app/shared/privacy-dialog/privacy-dialog.component.ts` |
 
-## Code scaffolding
+O horário (`OPENING_HOURS`) fica oculto no site e fora do JSON-LD enquanto estiver vazio.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lançar
 
-```bash
-ng generate component component-name
-```
+1. Em `site-content.ts`: `SITE.launched = true` e `SITE.url = 'https://seu-dominio'` (tira o noindex e ativa canonical/og:url/URLs absolutas no JSON-LD).
+2. Em `public/robots.txt`: acrescente `Sitemap: https://seu-dominio/sitemap.xml`.
+3. Crie `public/sitemap.xml` com a URL `https://seu-dominio/`.
+4. `npm run build` e publique `dist/isabella-regina/browser` (Vercel, Netlify, Cloudflare Pages…) com compressão gzip/brotli ligada.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`src/clone/` é só referência de movimento e nunca entra no build.

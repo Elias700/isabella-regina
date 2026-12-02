@@ -1,0 +1,249 @@
+@use 'mixins' as *;
+
+:host {
+  display: contents;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  color: var(--c-chocolate);
+  transition:
+    transform 0.5s var(--ease-out),
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    box-shadow 0.4s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(255 246 238 / 0.78);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out), background-color 0.4s;
+  }
+
+  &.is-scrolled::before {
+    opacity: 1;
+  }
+
+  &.is-scrolled {
+    box-shadow: 0 1px 0 rgb(43 23 18 / 0.08);
+  }
+
+  &.is-hidden {
+    transform: translateY(-110%);
+  }
+
+  &.on-dark {
+    color: var(--c-creme);
+
+    &::before {
+      background: rgb(43 23 18 / 0.72);
+    }
+
+    .header-cta {
+      --accent: var(--c-ouro);
+      --on-accent: var(--c-chocolate);
+    }
+  }
+
+  // Menu aberto: o header (com o botão) fica acima do painel, sem fundo
+  &.menu-is-open {
+    z-index: var(--z-menu-btn);
+    color: var(--c-creme);
+    box-shadow: none;
+    transform: none;
+
+    &::before {
+      opacity: 0;
+    }
+
+    .header-cta {
+      visibility: hidden;
+    }
+  }
+}
+
+.header-inner {
+  @include container;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.15));
+}
+
+.brand-name {
+  @include serif;
+  font-size: 1.125rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+
+  em {
+    font-style: italic;
+    color: var(--c-cereja);
+  }
+
+  .on-dark &,
+  .menu-is-open & {
+    em {
+      color: var(--c-ouro-claro);
+    }
+  }
+
+  @media (max-width: 359px) {
+    font-size: 1rem;
+  }
+}
+
+.nav {
+  display: none;
+
+  @include up(lg) {
+    display: block;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 2rem);
+  }
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: 0.975rem;
+  text-decoration: none;
+}
+
+// Hover com texto que rola (clone A18)
+.nav-link-inner {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.nav-link-text {
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--c-cereja);
+
+    .on-dark & {
+      color: var(--c-ouro-claro);
+    }
+  }
+}
+
+@include hover {
+  .nav-link:hover .nav-link-text {
+    transform: translateY(-100%);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.header-cta {
+  display: none;
+
+  @include up(md) {
+    display: inline-flex;
+  }
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.25rem 0 0.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.975rem;
+  border-radius: var(--radius-pill);
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+.menu-btn-icon {
+  position: relative;
+  width: 26px;
+  height: 14px;
+
+  i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 0.5s var(--ease-in-out),
+      top 0.5s var(--ease-in-out);
+
+    &:first-child {
+      top: 2px;
+    }
+
+    &:last-child {
+      top: 10px;
+      width: 70%;
+      right: 0;
+      left: auto;
+    }
+  }
+
+  [aria-expanded='true'] & i {
+    top: 6px;
+    width: 100%;
+
+    &:first-child {
+      transform: rotate(45deg);
+    }
+
+    &:last-child {
+      transform: rotate(-45deg);
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<section id="servicos" class="section services" aria-labelledby="servicos-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="servicos-title" class="section-title" appSplitText="chars">Tudo que suas unhas <em>merecem</em></h2>
+
+      <div class="tabs" role="tablist" aria-label="Categorias de serviços" (keydown)="onTabKey($event)">
+        <span class="tab-indicator" aria-hidden="true" [style.transform]="'translateX(' + tabIndex() * 100 + '%)'"></span>
+        @for (c of categories; track c.id) {
+          <button
+            #tabBtn
+            type="button"
+            role="tab"
+            class="tab"
+            [id]="'tab-' + c.id"
+            [attr.aria-selected]="tab() === c.id"
+            [attr.aria-controls]="'panel-' + c.id"
+            [attr.tabindex]="tab() === c.id ? 0 : -1"
+            (click)="select(c.id)"
+          >
+            {{ c.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="body">
+      @for (c of categories; track c.id) {
+        <div
+          class="panel"
+          role="tabpanel"
+          [id]="'panel-' + c.id"
+          [attr.aria-labelledby]="'tab-' + c.id"
+          [hidden]="tab() !== c.id"
+          tabindex="0"
+        >
+          <ol class="list" role="list" appReveal="up" revealChildren=".item">
+            @for (s of byCat(c.id); track s.id; let i = $index) {
+              <li class="item" [class.is-active]="active().id === s.id" (mouseenter)="setActive(s)" (focusin)="setActive(s)">
+                <span class="num" aria-hidden="true">{{ pad(i) }}</span>
+                <div class="item-body">
+                  <h3 class="name">{{ s.name }}</h3>
+                  <p class="desc">{{ s.description }}</p>
+                </div>
+                <app-whatsapp-button
+                  class="item-cta"
+                  label="Agendar"
+                  size="sm"
+                  [cta]="'servico-' + s.id"
+                  [context]="{ kind: 'service', name: msgName(s) }"
+                />
+              </li>
+            }
+          </ol>
+        </div>
+      }
+
+      <div class="preview" aria-hidden="true">
+        <div class="preview-frame" appPolishStroke="3" #stroke="polishStroke" appGelShine="none" [style.aspect-ratio]="active().image ? active().image!.width + ' / ' + active().image!.height : '4 / 5'">
+          @if (active().image; as img) {
+            <img
+              [src]="img.src"
+              [attr.srcset]="img.srcset"
+              sizes="(min-width: 992px) 34vw, 1px"
+              [width]="img.width"
+              [height]="img.height"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          } @else {
+            <div class="feet-art" appSwatchDrop>
+              <span class="feet-name">{{ active().name }}</span>
+              <span class="swatch s1"></span>
+              <span class="swatch s2"></span>
+              <span class="swatch s3"></span>
+              <span class="swatch s4"></span>
+              <span class="swatch s5"></span>
+            </div>
+          }
+        </div>
+        <p class="preview-cap">
+          <span class="swatch"></span>
+          {{ active().name }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

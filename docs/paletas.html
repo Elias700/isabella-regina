@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paletas — Isabella Regina Nails</title>
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/fraunces/full.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/fraunces/full-italic.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/dm-sans/index.css">
+<style>
+  :root { --serif: 'Fraunces Variable', Georgia, serif; --sans: 'DM Sans Variable', system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--sans); font-size: 16px; line-height: 1.5; background: #ECE7E3; color: #222; padding: 40px clamp(16px, 4vw, 56px) 80px; }
+  .page-title { font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; }
+  .page-intro { max-width: 70ch; margin: 16px 0 40px; color: #444; }
+  .palette { margin-bottom: 72px; }
+  .palette-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; margin-bottom: 16px; }
+  .palette-head h2 { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-weight: 500; font-size: 2rem; }
+  .tag { font-size: .85rem; padding: 4px 12px; border-radius: 99px; background: #fff; }
+  .tag.rec { background: #2B1712; color: #F3D9A8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .chip { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 99px; padding: 6px 16px 6px 6px; font-size: .9rem; }
+  .chip i { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .chip b { font-weight: 600; }
+  .chip code { font-size: .8rem; color: #555; }
+
+  /* Mockup */
+  .mock { --pad: clamp(20px, 3vw, 40px); display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
+  @media (max-width: 900px) { .mock { grid-template-columns: 1fr; } }
+  .hero { position: relative; background: var(--bg); color: var(--dark); padding: var(--pad); min-height: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; overflow: hidden; }
+  @media (max-width: 600px) { .hero { grid-template-columns: 1fr; } }
+  .hero-top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-size: 1rem; }
+  .brand img { height: 44px; width: auto; }
+  .hero-text { align-self: center; }
+  .hero h3 { font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 400; font-size: clamp(2.4rem, 4.4vw, 3.8rem); line-height: .95; letter-spacing: -.02em; }
+  .hero h3 em { color: var(--accent); font-style: italic; }
+  .hero .h1 { font-weight: 600; margin: 14px 0 6px; }
+  .hero p { font-size: 1rem; max-width: 32ch; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; margin-top: 20px; border: 0; font: inherit; font-weight: 600; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .link { display: inline-block; margin: 20px 0 0 16px; color: var(--dark); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .photos { position: relative; min-height: 380px; }
+  .photo-main { position: absolute; inset: 0 0 40px 10%; border-radius: 999px 999px 24px 24px; overflow: hidden; }
+  .photo-main img, .photo-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-40%); }
+  .photo-arch { position: absolute; left: -6%; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 999px 999px 0 0; overflow: hidden; border: 6px solid var(--bg); }
+  .seal { position: absolute; right: -8px; top: 30%; width: 104px; height: 104px; border-radius: 50%; background: var(--gold); color: var(--dark); display: grid; place-items: center; font-family: var(--serif); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+  .seal svg { width: 100%; height: 100%; }
+  .swatches { position: absolute; display: flex; gap: 8px; left: var(--pad); bottom: var(--pad); }
+  .swatches i { width: 18px; height: 18px; border-radius: 50%; }
+  .side { display: grid; grid-template-rows: auto 1fr; }
+  .card { background: var(--surface); color: var(--dark); padding: var(--pad); }
+  .card .num { font-family: var(--serif); font-size: .95rem; color: var(--dark); }
+  .card h4 { font-family: var(--serif); font-variation-settings: 'SOFT' 100; font-weight: 500; font-size: 1.9rem; line-height: 1.05; margin: 4px 0 10px; }
+  .card ul { list-style: none; padding: 0; display: grid; gap: 6px; margin-top: 12px; }
+  .card li { display: flex; gap: 10px; align-items: center; }
+  .card li i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; }
+  .dark { background: var(--dark); color: var(--bg); padding: var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .dark .big { font-family: var(--serif); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; }
+  .dark .big em { color: var(--gold); }
+  .dark img { width: 140px; height: auto; margin-bottom: 8px; }
+  .btn-gold { background: var(--gold); color: var(--dark); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 900px; margin-top: 20px; font-size: .9rem; background: #fff; border-radius: 16px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 14px; border-bottom: 1px solid #eee; }
+  th { background: #faf7f5; font-weight: 600; }
+  .ok { color: #1a7a3a; font-weight: 600; }
+  .lg { color: #8a5a00; font-weight: 600; }
+  .no { color: #b3261e; font-weight: 600; }
+  .sample { display: inline-block; padding: 2px 10px; border-radius: 6px; font-weight: 600; }
+  .note { max-width: 70ch; margin-top: 12px; font-size: .92rem; color: #444; }
+</style>
+</head>
+<body>
+  <h1 class="page-title">3 paletas para a Isabella Regina Nails</h1>
+  <p class="page-intro">Todas partem do <strong>dourado da logo</strong> (amostrado do PNG: #BA894A → #DAB98B) e do <strong>rosa da parede do espaço</strong> (#EEC4BE, da foto da Isabella). Cada uma é aplicada num mini-hero com a foto e a logo reais, num card de serviço, num botão e numa seção escura. Os contrastes (WCAG) são calculados ao vivo nesta página. Fontes: Fraunces (títulos, com "soft" no máximo) e DM Sans (texto), as duas com licença livre e servidas localmente.</p>
+
+  <div id="palettes"></div>
+
+<template id="tpl">
+  <section class="palette">
+    <div class="palette-head"><h2 data-name></h2><span class="tag" data-tag></span></div>
+    <div class="chips" data-chips></div>
+    <div class="mock">
+      <div class="hero">
+        <div class="hero-top">
+          <span class="brand"><img src="../public/Logotipo%20Dourado%20Isabella%20Regina%20Nails.png" alt="">Isabella Regina Nails</span>
+          <span style="font-weight:600">Menu</span>
+        </div>
+        <div class="hero-text">
+          <h3>Unhas <em>personalizadas</em> para você.</h3>
+          <div class="h1">Nail designer em Apucarana</div>
+          <p>Alongamento, gel, blindagem, manicure e pedicure no Centro de Apucarana.</p>
+          <a class="btn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Agendar pelo WhatsApp</a>
+          <a class="link" href="#">Ver meus trabalhos</a>
+        </div>
+        <div class="photos">
+          <div class="photo-main"><img src="../public/3.jpg" alt=""></div>
+          <div class="photo-arch"><img src="../public/1.jpg" alt=""></div>
+          <div class="seal"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text font-size="9.2" letter-spacing="1.6" fill="currentColor"><textPath href="#c">UNHAS PERSONALIZADAS PARA VOCÊ ·</textPath></text></svg></div>
+        </div>
+        <div class="swatches" data-swatches></div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <div class="num">03</div>
+          <h4>Blindagem</h4>
+          <p>Técnica que fortalece e protege as unhas naturais, evitando quebras e descamações. Resultado resistente, brilhante e duradouro.</p>
+          <ul><li><i></i>4 manicures</li><li><i></i>2 pedicures</li></ul>
+          <a class="btn" href="#">Agendar</a>
+        </div>
+        <div class="dark">
+          <img src="../public/Logotipo%20Dourado%20Isabella%20Regina%20Nails.png" alt="">
+          <div class="big">Vem se cuidar <em>com a gente!</em></div>
+          <a class="btn btn-gold" href="#" style="align-self:flex-start">Agendar pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <table data-table><thead><tr><th>Combinação</th><th>Exemplo</th><th>Contraste</th><th>Uso permitido</th></tr></thead><tbody></tbody></table>
+    <p class="note" data-note></p>
+  </section>
+</template>
+
+<script>
+  const palettes = [
+    {
+      name: '1 · Cereja Retrô & Ouro', tag: 'mais vibrante, anos 50/60',
+      c: { bg: '#FFF6EE', surface: '#F7C6D3', accent: '#B3123B', 'on-accent': '#FFFFFF', dark: '#2B1712', gold: '#C99A55', pop: '#F28DA6' },
+      labels: { bg: 'Creme', surface: 'Rosa-chiclete', accent: 'Cereja', dark: 'Chocolate', gold: 'Ouro (logo)', pop: 'Rosa pop' },
+      note: 'A mais "esmalte vermelho clássico". Cereja forte contra creme dá muita energia e conversa com a foto 4 (teia vermelha). Fica um pouco mais distante do rosa suave do espaço.'
+    },
+    {
+      name: '2 · Rosa Vintage & Ouro', tag: 'recomendada', rec: true,
+      c: { bg: '#FFF9F5', surface: '#F3D3CD', accent: '#A8475F', 'on-accent': '#FFFFFF', dark: '#3F1222', gold: '#C99A5B', pop: '#BFE3D5' },
+      labels: { bg: 'Off-white', surface: 'Blush (parede do espaço)', accent: 'Rosa antigo', dark: 'Vinho', gold: 'Ouro (logo)', pop: 'Menta retrô' },
+      note: 'Recomendada: o blush vem da parede do espaço, o rosa antigo casa com a logo bordada em rosé no jaleco, o vinho escuro deixa o dourado da logo brilhar e a menta dá o toque retrô inesperado (só como swatch/detalhe).'
+    },
+    {
+      name: '3 · Nude Dourado & Coral', tag: 'mais neutra, moderna',
+      c: { bg: '#FBF7F3', surface: '#EAC9B6', accent: '#BF3F2C', 'on-accent': '#FFFFFF', dark: '#2E1D16', gold: '#B8864A', pop: '#F0695A' },
+      labels: { bg: 'Off-white', surface: 'Nude', accent: 'Coral queimado', dark: 'Café', gold: 'Ouro (logo)', pop: 'Coral pop' },
+      note: 'A mais neutra e "editorial", casa muito com a foto 3 (terracota). O coral original (#F0695A) não passa em contraste com texto, então o botão usa um coral queimado (#BF3F2C) e o coral vivo fica só como swatch.'
+    }
+  ];
+
+  const lum = h => { const c = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+  const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+  const verdict = r => r >= 4.5 ? ['ok','AA texto normal'] : r >= 3 ? ['lg','só texto grande (≥ 24px) / ícones'] : ['no','decorativo apenas'];
+
+  const root = document.getElementById('palettes');
+  const tpl = document.getElementById('tpl');
+  for (const p of palettes) {
+    const n = tpl.content.cloneNode(true);
+    const sec = n.querySelector('.palette');
+    for (const [k,v] of Object.entries(p.c)) sec.style.setProperty('--'+k, v);
+    n.querySelector('[data-name]').textContent = p.name;
+    const tag = n.querySelector('[data-tag]'); tag.textContent = p.tag; if (p.rec) tag.classList.add('rec');
+    const chips = n.querySelector('[data-chips]');
+    for (const [k,label] of Object.entries(p.labels)) {
+      chips.insertAdjacentHTML('beforeend', `<span class="chip"><i style="background:${p.c[k]}"></i><span><b>${label}</b><br><code>${p.c[k]}</code></span></span>`);
+    }
+    const sw = n.querySelector('[data-swatches]');
+    ['accent','surface','gold','pop','dark'].forEach(k => sw.insertAdjacentHTML('beforeend', `<i style="background:${p.c[k]}"></i>`));
+    const pairs = [
+      ['Texto escuro sobre fundo', 'dark', 'bg'],
+      ['Texto escuro sobre blush/nude', 'dark', 'surface'],
+      ['Destaque (itálico) sobre fundo', 'accent', 'bg'],
+      ['Botão: texto branco sobre destaque', 'on-accent', 'accent'],
+      ['Texto claro sobre seção escura', 'bg', 'dark'],
+      ['Ouro sobre seção escura', 'gold', 'dark'],
+      ['Ouro sobre fundo claro', 'gold', 'bg'],
+      ['Swatch pop sobre fundo', 'pop', 'bg'],
+    ];
+    const tb = n.querySelector('[data-table] tbody');
+    for (const [label, fg, bg] of pairs) {
+      const r = ratio(p.c[fg], p.c[bg]); const [cls, use] = verdict(r);
+      tb.insertAdjacentHTML('beforeend', `<tr><td>${label}</td><td><span class="sample" style="color:${p.c[fg]};background:${p.c[bg]}">Aa Unhas</span></td><td class="${cls}">${r.toFixed(2)}:1</td><td>${use}</td></tr>`);
+    }
+    n.querySelector('[data-note]').textContent = p.note;
+    root.appendChild(n);
+  }
+</script>
+</body>
+</html>

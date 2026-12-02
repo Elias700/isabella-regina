@@ -1,0 +1,62 @@
+<section id="inicio" class="hero" aria-labelledby="hero-h1">
+  <!-- Entrada 100% CSS (começa no primeiro paint, não espera o JS): linhas do título sobem por trás de
+       uma máscara, e as fotos são reveladas por passadas de pincel de esmalte (pincelada) + brilho de gel. -->
+  <div class="hero-grid container">
+    <div class="copy">
+      <p class="title" aria-hidden="true">
+        <span class="t-line" style="--i: 0"><span>Unhas</span></span>
+        <span class="t-line" style="--i: 1"><span><em>personalizadas</em></span></span>
+        <span class="t-line" style="--i: 2"><span>para você.</span></span>
+      </p>
+      <h1 id="hero-h1" class="h1 fade-up" style="--d: 0.42s">
+        <span class="swatch pop" style="--sw: 0.6em"></span>
+        Nail designer em Apucarana
+        <span class="visually-hidden"> · Unhas personalizadas para você.</span>
+      </h1>
+      <p class="sentence fade-up" style="--d: 0.5s">Alongamento, gel, blindagem, manicure e pedicure no Centro de Apucarana.</p>
+      <div class="ctas fade-up" style="--d: 0.58s">
+        <app-whatsapp-button cta="hero" size="lg" [magnetic]="true" />
+        <a class="link-u works-link" href="#trabalhos" (click)="goWorks($event)">Ver meus trabalhos</a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="photo-main gel-shine">
+        <div class="photo-main-inner" appParallax="6">
+          <img
+            [src]="main.src"
+            [attr.srcset]="main.srcset"
+            sizes="(min-width: 992px) 36vw, 62vw"
+            [width]="main.width"
+            [height]="main.height"
+            [alt]="main.alt"
+            fetchpriority="high"
+          />
+        </div>
+        <span class="brush" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="photo-small" appParallax="-14">
+        <div class="photo-small-inner">
+          <img
+            [src]="small.src"
+            [attr.srcset]="small.srcset"
+            sizes="(min-width: 992px) 16vw, 30vw"
+            [width]="small.width"
+            [height]="small.height"
+            [alt]="small.alt"
+            decoding="async"
+          />
+          <span class="brush brush--small" aria-hidden="true"><i></i><i></i></span>
+        </div>
+      </div>
+
+      <app-retro-seal class="seal pop" style="--d: 0.7s" />
+
+      <span class="float sw1 swatch" aria-hidden="true"></span>
+      <span class="float sw2 swatch" aria-hidden="true"></span>
+      <span class="float sw3 swatch" aria-hidden="true"></span>
+      <span class="float sw4 swatch" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>

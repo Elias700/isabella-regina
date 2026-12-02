@@ -1,0 +1,87 @@
+<footer class="footer" data-theme="dark">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <img
+          src="/brand/logo-480.webp"
+          srcset="/brand/logo-480.webp 480w, /brand/logo-960.webp 960w"
+          sizes="240px"
+          width="480"
+          height="320"
+          alt="Logo Isabella Regina Nails, estética e beleza"
+          loading="lazy"
+        />
+        <p class="tagline">{{ site.tagline }}</p>
+        <p class="signature">{{ site.signature }}</p>
+      </div>
+
+      <nav class="col" aria-labelledby="f-nav">
+        <h2 id="f-nav" class="col-title">Navegação</h2>
+        <ul role="list">
+          @for (l of links; track l.id) {
+            <li><a [href]="'#' + l.id" (click)="go($event, l.id)">{{ l.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <div class="col">
+        <h2 class="col-title">Serviços</h2>
+        <p class="col-sub">Mãos</p>
+        <ul role="list" class="services">
+          @for (s of hands; track s.id) {
+            <li>{{ s.name }}</li>
+          }
+        </ul>
+        <p class="col-sub">Pés</p>
+        <ul role="list" class="services">
+          @for (s of feet; track s.id) {
+            <li>{{ s.name }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="col">
+        <h2 class="col-title">Contato</h2>
+        <ul role="list" class="contact">
+          <li>
+            <a [href]="waLink" target="_blank" rel="noopener" data-cta="whatsapp-footer" aria-label="WhatsApp {{ contact.whatsappDisplay }} (abre em nova aba)">
+              <app-icon name="whatsapp" [size]="20" /> {{ contact.whatsappDisplay }}
+            </a>
+          </li>
+          <li>
+            <a [href]="contact.instagram" target="_blank" rel="noopener" data-cta="instagram-footer" aria-label="Instagram {{ contact.instagramHandle }} (abre em nova aba)">
+              <app-icon name="instagram" [size]="20" /> {{ contact.instagramHandle }}
+            </a>
+          </li>
+          <li>
+            <a [href]="'mailto:' + contact.email" data-cta="email-footer" aria-label="Enviar e-mail para {{ contact.email }}">
+              <app-icon name="mail" [size]="20" /> {{ contact.email }}
+            </a>
+          </li>
+          <li class="addr"><app-icon name="pin" [size]="20" /> <span>{{ address }}</span></li>
+        </ul>
+        @if (hours.length) {
+          <h2 class="col-title col-title--spaced">Horário</h2>
+          <ul role="list" class="hours">
+            @for (h of hours; track h.label) {
+              <li><span>{{ h.label }}</span> <span>{{ h.hours }}</span></li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="giant-wrap" aria-hidden="true">
+    <svg class="giant" viewBox="0 0 1600 230" [appParallax]="8" focusable="false">
+      <text x="800" y="180" text-anchor="middle" textLength="1560" lengthAdjust="spacingAndGlyphs">Isabella <tspan class="em">Regina</tspan> Nails</text>
+    </svg>
+  </div>
+
+  <div class="container bottom">
+    <p>© {{ year }} {{ site.name }}. Todos os direitos reservados.</p>
+    <button type="button" class="privacy-btn" (click)="openPrivacy()">Política de privacidade</button>
+  </div>
+
+  <app-privacy-dialog />
+</footer>

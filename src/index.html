@@ -1,11 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>IsabellaRegina</title>
+  <title>Isabella Regina Nails | Nail Designer em Apucarana</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=1">
+  <link rel="manifest" href="/site.webmanifest?v=1">
+  <link rel="preload" as="image" href="/trabalhos/3-640.webp" imagesrcset="/trabalhos/3-640.webp 640w, /trabalhos/3-1280.webp 1280w" imagesizes="(min-width: 992px) 36vw, 62vw" fetchpriority="high">
+  <script>
+    // Estados iniciais das animações só com JS (sem reduced-motion). Failsafe: se o app não iniciar, mostra tudo.
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-anim');
+      try {
+        if (!sessionStorage.getItem('ir-intro')) {
+          sessionStorage.setItem('ir-intro', '1');
+          d.classList.add('intro');
+        }
+      } catch (e) {}
+      setTimeout(function () {
+        if (!window.__animReady) d.classList.remove('js-anim', 'intro');
+      }, 3500);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

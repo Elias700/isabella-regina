@@ -1,0 +1,7 @@
+# Pré-lançamento: site em noindex (SITE.launched = false em src/app/core/data/site-content.ts).
+# Ao lançar, troque por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://SEU-DOMINIO/sitemap.xml
+User-agent: *
+Allow: /

@@ -1,0 +1,51 @@
+<section id="sobre" class="section about" aria-labelledby="sobre-title">
+  <div class="container grid">
+    <div class="visual">
+      <div class="arch-bg" appParallax="6" aria-hidden="true"></div>
+      <div class="portrait" appPolishStroke="3" appGelShine="none">
+        <img
+          [src]="portrait.src"
+          [attr.srcset]="portrait.srcset"
+          sizes="(min-width: 992px) 34vw, 80vw"
+          [width]="portrait.width"
+          [height]="portrait.height"
+          [alt]="portrait.alt"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="coat" appParallax="-10">
+        <div class="coat-inner" appPolishStroke="2" [polishDelay]="0.3">
+          <img
+            [src]="coat.src"
+            [attr.srcset]="coat.srcset"
+            sizes="(min-width: 992px) 14vw, 32vw"
+            [width]="coat.width"
+            [height]="coat.height"
+            [alt]="coat.alt"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h2 id="sobre-title" class="section-title" appSplitText="chars">Oi, eu sou a <em>Isabella</em></h2>
+      <div class="text">
+        <p appSplitText="lines">
+          Sou nail designer aqui em Apucarana e amo ver cada cliente sair do meu cantinho se sentindo ainda mais linda.
+        </p>
+        <p appSplitText="lines">
+          Cada unha é pensada com você: o formato, a cor, o brilho, aquele detalhe que tem a sua cara. Vem se cuidar
+          com a gente e sair com as unhas do jeitinho que você sonhou.
+        </p>
+      </div>
+
+      <svg class="sig" [class.is-drawn]="drawn()" viewBox="0 0 620 120" role="img" [attr.aria-label]="signature">
+        <text x="6" y="56" class="sig-1">Com carinho,</text>
+        <text x="6" y="108" class="sig-2">Isabella Regina Nails.</text>
+      </svg>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+<section id="espaco" class="section space" aria-labelledby="espaco-title">
+  <div class="container">
+    <div class="grid">
+      <div class="text">
+        <h2 id="espaco-title" class="section-title" appSplitText="chars">Um cantinho feito <em>com amor</em></h2>
+
+        <!-- Texto oficial do espaço (AGENTS.md, seção 6) com palavras-chave que acendem no scroll -->
+        <p class="official" appTextHighlight>
+          Um cantinho feito com amor pra realçar ainda mais a sua beleza! Aqui você encontra tudo que suas unhas
+          merecem: <mark>alongamentos</mark>, <mark>manicure</mark>, <mark>pedicure</mark>, <mark>spa dos pés</mark>,
+          <mark>banho de gel</mark> e muito mais! Atendimento profissional em um ambiente
+          <mark>retrô e super acolhedor</mark>! Atendemos <mark>com horário marcado ou sem</mark>, do jeitinho que for
+          melhor pra você. Vem se cuidar com a gente e sair com as <mark>unhas perfeitas</mark>!
+        </p>
+      </div>
+
+      <div class="collage" aria-hidden="false">
+        <div class="arch arch--big" appParallax="5">
+          <span class="arch-fill"></span>
+          <div class="arch-photo" appPolishStroke="3" appGelShine="none">
+            <img
+              [src]="photo.src"
+              [attr.srcset]="photo.srcset"
+              sizes="(min-width: 992px) 300px, 50vw"
+              [width]="photo.width"
+              [height]="photo.height"
+              [alt]="photo.alt"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <app-retro-seal class="seal" text="Com ou sem horário marcado · " />
+        <div class="badge" appReveal="scale">
+          <span class="badge-big">Com ou sem</span>
+          <span class="badge-small">horário marcado</span>
+        </div>
+        <div class="drops" appSwatchDrop aria-hidden="true">
+          <span class="swatch d1"></span>
+          <span class="swatch d2"></span>
+          <span class="swatch d3"></span>
+          <span class="swatch d4"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localização -->
+    <div id="contato" class="location" appReveal="up">
+      <div class="loc-info">
+        <h3 id="loc-title" class="loc-title">Onde fica</h3>
+        <address class="addr">
+          <app-icon name="pin" [size]="24" />
+          <span>
+            {{ address.street }} · {{ address.complement }}<br />
+            {{ address.district }}, {{ address.city }} – {{ address.state }}
+            @if (address.zip) {
+              <br />CEP {{ address.zip }}
+            }
+          </span>
+        </address>
+
+        @if (hours.length) {
+          <ul class="hours" role="list">
+            @for (h of hours; track h.label) {
+              <li><app-icon name="clock" [size]="20" /> <span>{{ h.label }}</span> <strong>{{ h.hours }}</strong></li>
+            }
+          </ul>
+        } @else {
+          <p class="note"><app-icon name="clock" [size]="20" /> {{ scheduleNote }}</p>
+        }
+
+        <div class="loc-actions">
+          <a class="btn btn--ghost" [href]="mapsUrl" target="_blank" rel="noopener" data-cta="maps-espaco" aria-label="Como chegar pelo Google Maps (abre em nova aba)">
+            <app-icon name="map" [size]="20" /> Google Maps
+          </a>
+          <a class="btn btn--ghost" [href]="wazeUrl" target="_blank" rel="noopener" data-cta="waze-espaco" aria-label="Como chegar pelo Waze (abre em nova aba)">
+            <app-icon name="waze" [size]="20" /> Waze
+          </a>
+          <app-whatsapp-button cta="espaco" label="Agendar pelo WhatsApp" />
+        </div>
+      </div>
+
+      <div class="map">
+        @if (showMap()) {
+          <iframe
+            [src]="embedUrl | safeUrl"
+            title="Mapa com a localização da Isabella Regina Nails"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        } @else {
+          <button type="button" class="map-facade" (click)="showMap.set(true)">
+            <span class="map-pin"><app-icon name="pin" [size]="28" /></span>
+            <span class="map-label">Ver mapa</span>
+            <span class="map-hint">{{ address.district }} de {{ address.city }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>

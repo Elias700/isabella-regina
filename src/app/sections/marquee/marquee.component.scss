@@ -1,0 +1,79 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  background: var(--c-creme);
+}
+
+.band {
+  position: relative;
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+  overflow: hidden;
+}
+
+.row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.row--a {
+  background: var(--c-chocolate);
+  color: var(--c-creme);
+  transform: rotate(-2.2deg) scale(1.04);
+  padding-block: clamp(0.6rem, 1.4vw, 1.4rem);
+  position: relative;
+  z-index: 2;
+}
+
+.row--b {
+  background: var(--c-rosa);
+  color: var(--c-cereja);
+  transform: rotate(1.6deg) scale(1.04);
+  margin-top: -0.6rem;
+  padding-block: clamp(0.35rem, 0.8vw, 0.8rem);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.word {
+  @include serif;
+  font-size: clamp(3rem, 1.2rem + 8vw, 9.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  padding-inline: 0.28em;
+
+  &.it {
+    font-style: italic;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    color: var(--c-ouro-claro);
+  }
+
+  .row--b & {
+    font-size: clamp(1.4rem, 0.9rem + 2.2vw, 3rem);
+    color: var(--c-cereja);
+
+    &.it {
+      color: var(--c-chocolate);
+    }
+  }
+}
+
+.swatch {
+  --sw: clamp(18px, 2.6vw, 44px);
+  margin-inline: 0.2em;
+}
+
+.sep {
+  font-size: clamp(1rem, 1.6vw, 1.8rem);
+  color: var(--c-ouro);
+}

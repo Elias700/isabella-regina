@@ -1,0 +1,49 @@
+<div
+  #panel
+  id="menu-panel"
+  class="panel"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu"
+  [class.is-open]="menu.isOpen()"
+  [attr.inert]="menu.isOpen() ? null : ''"
+  [attr.aria-hidden]="menu.isOpen() ? null : 'true'"
+  (click)="onBackdrop($event)"
+>
+  <span class="blob blob--1" aria-hidden="true"></span>
+  <span class="blob blob--2" aria-hidden="true"></span>
+
+  <div class="panel-inner">
+    <nav aria-label="Menu principal">
+      <ul role="list" class="links">
+        @for (link of links; track link.id; let i = $index) {
+          <li [style.--i]="i">
+            <a [href]="'#' + link.id" (click)="go($event, link.id)">
+              <span class="num" aria-hidden="true">0{{ i + 1 }}</span>
+              <span class="label">{{ link.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="foot" [style.--i]="links.length">
+      <app-whatsapp-button label="Agendar pelo WhatsApp" cta="menu" size="lg" />
+      <a
+        class="ig"
+        [href]="contact.instagram"
+        target="_blank"
+        rel="noopener"
+        aria-label="Instagram {{ contact.instagramHandle }} (abre em nova aba)"
+        data-cta="instagram-menu"
+      >
+        <app-icon name="instagram" [size]="22" />
+        <span>{{ contact.instagramHandle }}</span>
+      </a>
+      <p class="addr">
+        <app-icon name="pin" [size]="20" />
+        <span>{{ address }}</span>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<header
+  class="header"
+  [class.is-scrolled]="scrolled()"
+  [class.is-hidden]="hidden()"
+  [class.on-dark]="onDark() && !menu.isOpen()"
+  [class.menu-is-open]="menu.isOpen()"
+>
+  <div class="header-inner">
+    <a class="brand" href="#inicio" (click)="toTop($event)" aria-label="Isabella Regina Nails, início">
+      <img
+        class="brand-mark"
+        src="/brand/logo-mark-96.webp"
+        srcset="/brand/logo-mark-96.webp 96w, /brand/logo-mark-192.webp 192w"
+        sizes="40px"
+        width="96"
+        height="116"
+        alt=""
+      />
+      <span class="brand-name" aria-hidden="true">Isabella Regina <em>Nails</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li>
+            <a class="nav-link" [href]="'#' + link.id" (click)="go($event, link.id)">
+              <span class="nav-link-inner"><span class="nav-link-text" [attr.data-text]="link.label">{{ link.label }}</span></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <app-whatsapp-button class="header-cta" label="Agendar horário" cta="header" size="sm" />
+      <button
+        id="menu-toggle"
+        type="button"
+        class="menu-btn"
+        aria-controls="menu-panel"
+        [attr.aria-expanded]="menu.isOpen()"
+        (click)="menu.toggle()"
+      >
+        <span class="menu-btn-label">{{ menu.isOpen() ? 'Fechar' : 'Menu' }}</span>
+        <span class="menu-btn-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
