@@ -18,7 +18,6 @@ import { SITE } from '../../core/data/site-content';
 })
 export class AboutComponent {
   protected readonly portrait = ISABELLA_PHOTOS.portrait;
-  protected readonly coat = ISABELLA_PHOTOS.coat;
   protected readonly signature = SITE.signature;
   /** A assinatura se "desenha" quando entra na tela */
   protected readonly drawn = signal(false);

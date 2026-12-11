@@ -1,6 +1,6 @@
 <section id="inicio" class="hero" aria-labelledby="hero-h1">
   <!-- Entrada 100% CSS (começa no primeiro paint, não espera o JS): linhas do título sobem por trás de
-       uma máscara, e as fotos são reveladas por passadas de pincel de esmalte (pincelada) + brilho de gel. -->
+       uma máscara, e a foto é revelada por passadas de pincel de esmalte (pincelada) + brilho de gel. -->
   <div class="hero-grid container">
     <div class="copy">
       <p class="title" aria-hidden="true">
@@ -34,21 +34,6 @@
           />
         </div>
         <span class="brush" aria-hidden="true"><i></i><i></i><i></i></span>
-      </div>
-
-      <div class="photo-small" appParallax="-14">
-        <div class="photo-small-inner">
-          <img
-            [src]="small.src"
-            [attr.srcset]="small.srcset"
-            sizes="(min-width: 992px) 16vw, 30vw"
-            [width]="small.width"
-            [height]="small.height"
-            [alt]="small.alt"
-            decoding="async"
-          />
-          <span class="brush brush--small" aria-hidden="true"><i></i><i></i></span>
-        </div>
       </div>
 
       <app-retro-seal class="seal pop" style="--d: 0.7s" />

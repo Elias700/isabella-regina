@@ -14,7 +14,6 @@ import { RetroSealComponent } from '../../shared/retro-seal/retro-seal.component
 export class HeroComponent {
   private readonly anim = inject(ScrollAnimationService);
   protected readonly main = portfolioById('3');
-  protected readonly small = portfolioById('1');
 
   protected goWorks(event: Event): void {
     event.preventDefault();
